@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BS – HASHAN RANASINGHE | Business Studies LMS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      primary:'#155EEF', darkblue:'#0B1F4D', navy:'#102A56', lightblue:'#EAF3FF',
+      skyblue:'#60A5FA', lightgrey:'#F5F7FB', textnavy:'#172B4D'
+    },
+    fontFamily: { poppins:['Poppins','Noto Sans Sinhala','sans-serif'] }
+  }}
+}
+</script>
+<style>
+* { font-family:'Poppins','Noto Sans Sinhala',sans-serif; }
+body { background:#F5F7FB; color:#172B4D; }
+::-webkit-scrollbar{width:8px;height:8px} ::-webkit-scrollbar-track{background:#EAF3FF} ::-webkit-scrollbar-thumb{background:#60A5FA;border-radius:8px}
+.grad-hero{background:linear-gradient(135deg,#0B1F4D 0%,#102A56 45%,#155EEF 100%)}
+.grad-btn{background:linear-gradient(90deg,#155EEF,#60A5FA)}
+.grad-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.grad-text{background:linear-gradient(90deg,#60A5FA,#EAF3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-hover{transition:all .3s ease} .card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,94,239,.15)}
+.fade-in{animation:fadeIn .4s ease} @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.modal-bg{background:rgba(11,31,77,.7);backdrop-filter:blur(4px)}
+.sinhala{font-family:'Noto Sans Sinhala',sans-serif}
+.badge{font-size:.7rem;padding:.2rem .6rem;border-radius:999px;font-weight:600}
+.nav-link{position:relative} .nav-link::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#60A5FA;transition:width .3s}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+input,select,textarea{outline:none} input:focus,select:focus,textarea:focus{border-color:#155EEF!important;box-shadow:0 0 0 3px rgba(21,94,239,.15)}
+.toast{position:fixed;top:20px;right:20px;z-index:9999;animation:fadeIn .3s ease}
+</style>
+<base target="_blank">
+</head>
+<body class="font-poppins">
+
+<!-- ============ NAVBAR ============ -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
+    <a href="#home" onclick="go('home')" class="flex items-center gap-2 cursor-pointer">
+      <div class="w-10 h-10 rounded-xl grad-btn flex items-center justify-center text-white font-extrabold text-lg shadow-lg">BS</div>
+      <div>
+        <div class="font-extrabold text-darkblue leading-4 text-sm">BS – HASHAN RANASINGHE</div>
+        <div class="text-[10px] text-skyblue font-semibold tracking-widest">BUSINESS STUDIES</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a class="nav-link cursor-pointer hover:text-primary" onclick="go('home')">Home</a>
+      <a class="nav-link cursor-pointer hover:text-primary" onclick="go('packs')">Lesson Packs</a>
+      <a class="nav-link cursor-pointer hover:text-primary" onclick="go('monthlyRec')">Class Recordings</a>
+      <a class="nav-link cursor-pointer hover:text-primary" onclick="go('lessonRec')">Lesson-wise</a>
+      <a class="nav-link cursor-pointer hover:text-primary" onclick="go('contact')">Contact</a>
+    </div>
+    <div class="flex items-center gap-3" id="navAuth"></div>
+    <button class="md:hidden text-darkblue text-xl" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 py-3 flex flex-col gap-3 text-sm font-medium shadow-lg">
+    <a class="cursor-pointer hover:text-primary" onclick="go('home')">Home</a>
+    <a class="cursor-pointer hover:text-primary" onclick="go('packs')">Lesson Packs</a>
+    <a class="cursor-pointer hover:text-primary" onclick="go('monthlyRec')">Class Recordings</a>
+    <a class="cursor-pointer hover:text-primary" onclick="go('lessonRec')">Lesson-wise Recordings</a>
+    <a class="cursor-pointer hover:text-primary" onclick="go('contact')">Contact</a>
+  </div>
+</nav>
+
+<main id="app" class="min-h-screen"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="grad-hero text-white mt-16">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-extrabold">BS</div>
+        <div class="font-extrabold">BS – HASHAN RANASINGHE</div>
+      </div>
+      <p class="text-sm text-blue-200">Premium A/L Business Studies tuition. Online lesson packs, class recordings & individual lesson videos for Sri Lankan students.</p>
+      <p class="text-sm text-blue-200 mt-2 sinhala">ව්‍යාපාර අධ්‍යයනය ඉගෙන ගන්න හොඳම තැන.</p>
+    </div>
+    <div>
+      <h4 class="font-bold mb-3 text-skyblue">Quick Links</h4>
+      <div class="flex flex-col gap-2 text-sm text-blue-200">
+        <a class="hover:text-white cursor-pointer" onclick="go('packs')">Monthly Lesson Packs</a>
+        <a class="hover:text-white cursor-pointer" onclick="go('monthlyRec')">Monthly Class Recordings</a>
+        <a class="hover:text-white cursor-pointer" onclick="go('lessonRec')">Lesson-wise Recordings</a>
+        <a class="hover:text-white cursor-pointer" onclick="go('register')">Student Registration</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-bold mb-3 text-skyblue">Contact</h4>
+      <div class="flex flex-col gap-2 text-sm text-blue-200">
+        <span><i class="fa-solid fa-phone mr-2"></i>077 123 4567</span>
+        <span><i class="fa-brands fa-whatsapp mr-2"></i>077 123 4567</span>
+        <span><i class="fa-solid fa-envelope mr-2"></i>info@bshashan.lk</span>
+        <span><i class="fa-solid fa-location-dot mr-2"></i>Colombo, Sri Lanka</span>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/20 py-4 text-center text-xs text-blue-300">© 2026 BS – HASHAN RANASINGHE. All rights reserved.</div>
+</footer>
+
+<!-- ============ MODAL & TOAST ============ -->
+<div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-bg p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto fade-in" id="modalContent"></div>
+</div>
+<div id="toastBox"></div>
+
+<script>
+/* ================= DATABASE (localStorage) ================= */
+const DB_KEY='bs_db_v1';
+function seedDB(){
+  return {
+    students:[{id:'s1',name:'Kasun Perera',mobile:'0771112223',whatsapp:'0771112223',pass:'student123',status:'active',createdAt:'2026-11-01'}],
+    admins:[{id:'a1',name:'Hashan Ranasinghe',mobile:'0770000000',pass:'admin123'}],
+    packs:[
+      {id:'p1',name:'January 2027 Lesson Pack',month:'January 2027',price:1500,desc:'Complete notes, papers & resources for January.',published:true,materials:['Business Environment Notes.pdf','Unit 01 Model Paper.pdf','MCQ Practice Paper 01.pdf']},
+      {id:'p2',name:'February 2027 Lesson Pack',month:'February 2027',price:1500,desc:'Full February syllabus coverage with past papers.',published:true,materials:['Business Organisations Notes.pdf','February Model Paper.pdf','Lesson Paper 02.pdf']},
+      {id:'p3',name:'March 2027 Lesson Pack',month:'March 2027',price:1800,desc:'Advanced topics + revision kit for March.',published:true,materials:['March Revision Kit.pdf','MCQ Paper 03.pdf']}
+    ],
+    monthlyRecs:[
+      {id:'m1',name:'January 2027 Class Recordings',month:'January 2027',price:2500,desc:'All January class recordings.',videos:[{t:'Intro to Business – Part 1',d:'45 min',yt:'aqz-KE-bpKQ'},{t:'Business Environment',d:'52 min',yt:'aqz-KE-bpKQ'}],published:true},
+      {id:'m2',name:'February 2027 Class Recordings',month:'February 2027',price:2500,desc:'All February class recordings.',videos:[{t:'Business Organisations',d:'48 min',yt:'aqz-KE-bpKQ'}],published:true}
+    ],
+    lessons:[
+      {id:'l1',unit:'Unit 01 – Introduction to Business',name:'Lesson 01 – Introduction to Business',price:300,dur:'45 min',desc:'Basics of business, needs, wants & goods vs services.',yt:'aqz-KE-bpKQ',published:true},
+      {id:'l2',unit:'Unit 01 – Introduction to Business',name:'Lesson 02 – Business Environment',price:300,dur:'52 min',desc:'Internal & external business environment analysis.',yt:'aqz-KE-bpKQ',published:true},
+      {id:'l3',unit:'Unit 01 – Introduction to Business',name:'Lesson 03 – Business Objectives',price:300,dur:'40 min',desc:'Vision, mission, goals & SMART objectives.',yt:'aqz-KE-bpKQ',published:true},
+      {id:'l4',unit:'Unit 02 – Business Organizations',name:'Lesson 01 – Introduction to Business Organizations',price:350,dur:'50 min',desc:'Sole proprietorship, partnership & companies.',yt:'aqz-KE-bpKQ',published:true},
+      {id:'l5',unit:'Unit 02 – Business Organizations',name:'Lesson 02 – Types of Business Organizations',price:350,dur:'55 min',desc:'Private vs public sector organizations.',yt:'aqz-KE-bpKQ',published:true}
+    ],
+    payments:[],   // {id,studentId,itemType,itemId,itemName,amount,method:'bank',ref,receipt,status:'Pending'|'Approved'|'Rejected',date}
+    notifications:[]
+  };
+}
+let DB = JSON.parse(localStorage.getItem(DB_KEY)||'null') || seedDB();
+function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
+saveDB();
+
+/* ================= SESSION / AUTH ================= */
+function getSession(){ return JSON.parse(sessionStorage.getItem('bs_session')||'null'); }
+function setSession(s){ sessionStorage.setItem('bs_session', JSON.stringify(s)); }
+function logout(){ sessionStorage.removeItem('bs_session'); toast('Logged out successfully','success'); go('home'); }
+
+function isSLMobile(m){ return /^07[0-9]{8}$/.test(m); }
+
+function validPass(p){ return p.length>=6; }
+
+function register(name,mobile,whatsapp,pass){
+  if(DB.students.find(s=>s.mobile===mobile)) throw 'This mobile number is already registered.';
+  if(!isSLMobile(mobile)) throw 'Enter a valid Sri Lankan mobile (07XXXXXXXX).';
+  if(!validPass(pass)) throw 'Password must be at least 6 characters.';
+  const st={id:'s'+Date.now(),name,mobile,whatsapp:whatsapp||mobile,pass,status:'active',createdAt:new Date().toISOString().slice(0,10)};
+  DB.students.push(st); saveDB();
+  setSession({role:'student',id:st.id,name:st.name});
+  notify(st.id,'Welcome to BS – Hashan Ranasinghe! Explore our packages.');
+  return st;
+}
+function loginStudent(mobile,pass){
+  const st=DB.students.find(s=>s.mobile===mobile && s.pass===pass);
+  if(!st) throw 'Invalid mobile number or password.';
+  if(st.status!=='active') throw 'Your account is deactivated. Contact admin.';
+  setSession({role:'student',id:st.id,name:st.name});
+  return st;
+}
+function loginAdmin(mobile,pass){
+  const ad=DB.admins.find(a=>a.mobile===mobile && a.pass===pass);
+  if(!ad) throw 'Invalid admin credentials.';
+  setSession({role:'admin',id:ad.id,name:ad.name});
+  return ad;
+}
+
+/* ================= HELPERS ================= */
+function notify(studentId,msg){
+  DB.notifications.unshift({id:'n'+Date.now(),studentId,msg,date:new Date().toISOString().slice(0,10),read:false});
+  saveDB();
+}
+function toast(msg,type){
+  const box=document.getElementById('toastBox');
+  const colors={success:'bg-green-500',error:'bg-red-500',info:'bg-primary'};
+  const el=document.createElement('div');
+  el.className=`toast ${colors[type]||'bg-primary'} text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2`;
+  el.innerHTML=`<i class="fa-solid ${type==='error'?'fa-circle-exclamation':type==='success'?'fa-circle-check':'fa-circle-info'}"></i>${msg}`;
+  box.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .4s';setTimeout(()=>el.remove(),400)},3000);
+}
+function openModal(html){ const m=document.getElementById('modal'); document.getElementById('modalContent').innerHTML=html; m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeModal(){ const m=document.getElementById('modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtLKR(n){ return 'LKR '+Number(n).toLocaleString('en-LK'); }
+function thumbIcon(cls){ return `<div class="w-full h-40 rounded-t-2xl grad-hero flex items-center justify-center text-6xl text-white/30"><i class="${cls}"></i></div>`; }
+function itemTypeLabel(t){ return {pack:'Lesson Pack',monthly:'Monthly Recordings',lesson:'Lesson Recording'}[t]; }
+function hasAccess(studentId,type,id){
+  return DB.payments.some(p=>p.studentId===studentId&&p.itemType===type&&p.itemId===id&&p.status==='Approved');
+}
+function statusBadge(type,id){
+  const s=getSession();
+  if(!s||s.role!=='student') return '<span class="badge bg-lightblue text-primary">Not Purchased</span>';
+  const pay=DB.payments.find(p=>p.studentId===s.id&&p.itemType===type&&p.itemId===id);
+  if(pay){
+    if(pay.status==='Approved') return '<span class="badge bg-green-100 text-green-700">Active</span>';
+    if(pay.status==='Pending') return '<span class="badge bg-yellow-100 text-yellow-700">Pending Approval</span>';
+    if(pay.status==='Rejected') return '<span class="badge bg-red-100 text-red-700">Rejected</span>';
+  }
+  return '<span class="badge bg-lightblue text-primary">Not Purchased</span>';
+}
+
+/* ================= PURCHASE / PAYMENT WORKFLOW ================= */
+function buyItem(type,id){
+  const s=getSession();
+  if(!s||s.role!=='student'){ toast('Please login as a student to purchase.','error'); go('login'); return; }
+  if(hasAccess(s.id,type,id)){ toast('You already own this item.','info'); return; }
+  const map={pack:DB.packs.find(p=>p.id===id),monthly:DB.monthlyRecs.find(p=>p.id===id),lesson:DB.lessons.find(p=>p.id===id)};
+  const item=map[type];
+  openModal(`
+    <div class="p-6">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-xl font-bold text-darkblue">Complete Payment</h3>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-darkblue"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="bg-lightblue rounded-xl p-4 mb-4">
+        <div class="text-xs text-primary font-semibold uppercase">${itemTypeLabel(type)}</div>
+        <div class="font-bold text-darkblue">${esc(item.name)}</div>
+        <div class="text-2xl font-extrabold text-primary mt-1">${fmtLKR(item.price)}</div>
+      </div>
+      <p class="text-sm text-gray-500 mb-2 sinhala">බැංකු ගිණුමට මුදල් බැර කර රිසිට් පත එක් කරන්න.</p>
+      <div class="bg-lightgrey rounded-xl p-4 text-sm mb-4">
+        <div class="font-semibold text-darkblue mb-1"><i class="fa-solid fa-building-columns mr-2 text-primary"></i>Bank Transfer Details</div>
+        <div>Bank: Commercial Bank</div><div>Account: 8000 1234 5678</div><div>Name: H Ranasinghe</div><div>Branch: Colombo</div>
+      </div>
+      <form onsubmit="submitPayment(event,'${type}','${id}')" class="flex flex-col gap-3">
+        <div>
+          <label class="text-xs font-semibold text-gray-500">Payment Reference / Transaction No.</label>
+          <input id="payRef" required class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="e.g. TRX123456">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-gray-500">Upload Payment Receipt (image/PDF)</label>
+          <input id="payReceipt" type="file" accept="image/*,.pdf" required class="w-full border rounded-xl px-3 py-2 text-sm bg-white">
+        </div>
+        <button class="grad-btn text-white font-bold py-3 rounded-xl shadow-lg transition">Submit Payment for Verification</button>
+      </form>
+      <p class="text-[11px] text-gray-400 mt-3 text-center">Online gateway (PayHere) integration slot reserved — payments are verified by admin before access is granted.</p>
+    </div>`);
+}
+function submitPayment(ev,type,id){
+  ev.preventDefault();
+  const s=getSession();
+  const file=document.getElementById('payReceipt').files[0];
+  const ref=document.getElementById('payRef').value.trim();
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(){
+    const map={pack:DB.packs.find(p=>p.id===id),monthly:DB.monthlyRecs.find(p=>p.id===id),lesson:DB.lessons.find(p=>p.id===id)};
+    DB.payments.unshift({id:'pay'+Date.now(),studentId:s.id,studentName:s.name,itemType:type,itemId:id,itemName:map[type].name,amount:map[type].price,method:'bank',ref,receipt:reader.result,status:'Pending',date:new Date().toISOString().slice(0,10)});
+    saveDB(); closeModal();
+    toast('Payment submitted! Awaiting admin approval.','success');
+    render();
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ================= PUBLIC VIEWS ================= */
+function packCard(item,type,icon){
+  const access=getSession()&&getSession().role==='student'&&hasAccess(getSession().id,type,item.id);
+  const count = type==='monthly' ? item.videos.length+' recordings' : type==='pack' ? item.materials.length+' materials' : item.dur;
+  return `
+  <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover fade-in">
+    ${thumbIcon(icon)}
+    <div class="p-5">
+      <div class="flex justify-between items-start gap-2 mb-2">
+        <span class="badge bg-lightblue text-primary">${item.month||item.unit||itemTypeLabel(type)}</span>
+        ${statusBadge(type,item.id)}
+      </div>
+      <h3 class="font-bold text-darkblue leading-snug">${esc(item.name)}</h3>
+      <p class="text-sm text-gray-500 mt-1 line-clamp-2">${esc(item.desc)}</p>
+      <div class="flex items-center justify-between mt-4">
+        <span class="text-xl font-extrabold text-primary">${fmtLKR(item.price)}</span>
+        <span class="text-xs text-gray-400"><i class="fa-solid fa-layer-group mr-1"></i>${count}</span>
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button onclick="viewItem('${type}','${item.id}')" class="flex-1 border-2 border-primary text-primary font-semibold py-2 rounded-xl text-sm hover:bg-lightblue transition">View Details</button>
+        ${access
+          ? `<button onclick="viewItem('${type}','${item.id}')" class="flex-1 grad-btn text-white font-bold py-2 rounded-xl text-sm shadow transition"><i class="fa-solid fa-play mr-1"></i>Open</button>`
+          : `<button onclick="buyItem('${type}','${item.id}')" class="flex-1 grad-btn text-white font-bold py-2 rounded-xl text-sm shadow transition">Buy Now</button>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+const VIEWS = {
+home(){
+  const feat=DB.packs.filter(p=>p.published).slice(0,3);
+  const latest=DB.lessons.filter(l=>l.published).slice(0,4);
+  return `
+  <section class="grad-hero text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div class="fade-in">
+        <span class="badge bg-white/20 text-skyblue mb-4 inline-block">A/L BUSINESS STUDIES · SRI LANKA</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Excel in <span class="grad-text">Business Studies</span> with Hashan Ranasinghe</h1>
+        <p class="text-blue-200 mt-4 max-w-md">Premium monthly lesson packs, full class recordings & individual lesson videos — everything you need to score an A.</p>
+        <p class="sinhala text-blue-200 mt-2 text-sm">ඔබේ A/L ව්‍යාපාර අධ්‍යයන සිහිනය අප හා සමඟ ඉටු කරගන්න.</p>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <button onclick="go('register')" class="grad-btn text-white font-bold px-6 py-3 rounded-xl shadow-xl transition">Register Free <i class="fa-solid fa-arrow-right ml-1"></i></button>
+          <button onclick="go('packs')" class="bg-white/10 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl hover:bg-white/20 transition">Browse Packages</button>
+        </div>
+        <div class="flex gap-8 mt-8 text-sm">
+          <div><div class="text-2xl font-extrabold text-skyblue">${DB.students.length}+</div><div class="text-blue-300">Students</div></div>
+          <div><div class="text-2xl font-extrabold text-skyblue">${DB.lessons.length}+</div><div class="text-blue-300">Lessons</div></div>
+          <div><div class="text-2xl font-extrabold text-skyblue">100%</div><div class="text-blue-300">A Focus</div></div>
+        </div>
+      </div>
+      <div class="hidden md:flex justify-center fade-in">
+        <div class="bg-white/10 backdrop-blur rounded-3xl p-8 shadow-2xl border border-white/20 w-full max-w-sm">
+          <div class="bg-white rounded-2xl p-5 mb-4 shadow-lg"><div class="text-xs text-primary font-bold">FEATURED PACK</div><div class="font-bold text-darkblue mt-1">${esc(feat[0]?.name||'')}</div><div class="text-primary font-extrabold mt-2">${fmtLKR(feat[0]?.price||0)}</div></div>
+          <div class="bg-white rounded-2xl p-5 shadow-lg"><div class="text-xs text-primary font-bold">NOW STREAMING</div><div class="font-bold text-darkblue mt-1">${esc(latest[0]?.name||'')}</div><div class="w-full h-2 bg-lightblue rounded-full mt-3"><div class="h-2 grad-btn rounded-full" style="width:70%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-extrabold text-darkblue">Featured Monthly Lesson Packs</h2>
+      <p class="text-gray-500 mt-2">Complete notes, papers & resources — updated every month.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">${feat.map(p=>packCard(p,'pack','fa-book-open')).join('')}</div>
+    <div class="text-center mt-8"><button onclick="go('packs')" class="text-primary font-bold hover:underline">View all lesson packs →</button></div>
+  </section>
+
+  <section class="bg-lightblue py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-extrabold text-darkblue">Latest Lesson Recordings</h2>
+        <p class="text-gray-500 mt-2">Buy individual lessons — no monthly commitment needed.</p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">${latest.map(l=>packCard(l,'lesson','fa-circle-play')).join('')}</div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-extrabold text-darkblue">Why Learn with Hashan Ranasinghe?</h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+      ${[['fa-user-graduate','Expert Teaching','Years of A/L Business Studies experience with proven results.'],
+         ['fa-video','HD Recordings','Watch every class again, anytime, on any device.'],
+         ['fa-file-pdf','Complete Materials','Notes, model papers, MCQs & lesson papers in one pack.'],
+         ['fa-shield-halved','Secure & Verified','Payments verified before access — fair for every student.']]
+        .map(c=>`<div class="bg-white rounded-2xl p-6 shadow-md card-hover text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl grad-btn flex items-center justify-center text-white text-xl mb-4 shadow-lg"><i class="fa-solid ${c[0]}"></i></div>
+          <h3 class="font-bold text-darkblue">${c[1]}</h3><p class="text-sm text-gray-500 mt-2">${c[2]}</p></div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 pb-8">
+    <div class="grad-hero rounded-3xl p-10 text-center text-white shadow-2xl">
+      <h2 class="text-3xl font-extrabold">Ready to start your A/L journey?</h2>
+      <p class="text-blue-200 mt-2 sinhala">අදම ලියාපදිංචි වන්න — පළමු පියවර ඔබේ සාමර්ථ්‍යය දෙසට.</p>
+      <button onclick="go('register')" class="mt-6 bg-white text-primary font-bold px-8 py-3 rounded-xl shadow-lg hover:scale-105 transition">Create Free Account</button>
+    </div>
+  </section>`;
+},
+
+packs(){
+  const items=DB.packs.filter(p=>p.published);
+  return `<section class="max-w-7xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold text-darkblue mb-1">Monthly Lesson Packs</h1>
+    <p class="text-gray-500 mb-8">Notes, lesson papers, model papers, MCQs & additional resources per month.</p>
+    ${items.length?`<div class="grid md:grid-cols-3 gap-6">${items.map(p=>packCard(p,'pack','fa-book-open')).join('')}</div>`:emptyState('No lesson packs published yet.')}
+  </section>`;
+},
+
+monthlyRec(){
+  const items=DB.monthlyRecs.filter(p=>p.published);
+  return `<section class="max-w-7xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold text-darkblue mb-1">Monthly Class Recordings</h1>
+    <p class="text-gray-500 mb-8">Get every class recording of the month in one package.</p>
+    ${items.length?`<div class="grid md:grid-cols-3 gap-6">${items.map(p=>packCard(p,'monthly','fa-circle-play')).join('')}</div>`:emptyState('No recording packages yet.')}
+  </section>`;
+},
+
+lessonRec(){
+  const items=DB.lessons.filter(l=>l.published);
+  const units=[...new Set(items.map(l=>l.unit))];
+  return `<section class="max-w-7xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold text-darkblue mb-1">Lesson-wise Recordings</h1>
+    <p class="text-gray-500 mb-8">Purchase only the lessons you need — unit by unit.</p>
+    ${units.map(u=>`<h2 class="text-xl font-bold text-navy mt-8 mb-4"><i class="fa-solid fa-folder-open mr-2 text-primary"></i>${esc(u)}</h2>
+      <div class="grid md:grid-cols-3 gap-6">${items.filter(l=>l.unit===u).map(l=>packCard(l,'lesson','fa-circle-play')).join('')}</div>`).join('')}
+  </section>`;
+},
+
+register(){
+  return `<section class="max-w-md mx-auto px-4 py-12">
+    <div class="bg-white rounded-3xl shadow-xl p-8 fade-in">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-btn flex items-center justify-center text-white text-2xl shadow-lg mb-3"><i class="fa-solid fa-user-plus"></i></div>
+        <h1 class="text-2xl font-extrabold text-darkblue">Student Registration</h1>
+        <p class="text-sm text-gray-500 sinhala">ලියාපදිංචි වීම සඳහා ඔබගේ විස්තර පහත දක්වන්න.</p>
+      </div>
+      <form onsubmit="handleRegister(event)" class="flex flex-col gap-4">
+        <input id="rName" required class="border rounded-xl px-4 py-3 text-sm" placeholder="Full Name / සම්පූර්ණ නම">
+        <input id="rMobile" required maxlength="10" class="border rounded-xl px-4 py-3 text-sm" placeholder="Mobile Number (07XXXXXXXX)">
+        <input id="rWa" maxlength="10" class="border rounded-xl px-4 py-3 text-sm" placeholder="WhatsApp Number (optional)">
+        <input id="rPass" type="password" required class="border rounded-xl px-4 py-3 text-sm" placeholder="Password (min 6 characters)">
+        <input id="rPass2" type="password" required class="border rounded-xl px-4 py-3 text-sm" placeholder="Confirm Password">
+        <button class="grad-btn text-white font-bold py-3 rounded-xl shadow-lg transition">Register</button>
+      </form>
+      <p class="text-sm text-center mt-4 text-gray-500">Already registered? <a class="text-primary font-bold cursor-pointer hover:underline" onclick="go('login')">Login</a></p>
+    </div>
+  </section>`;
+},
+
+login(){
+  return `<section class="max-w-md mx-auto px-4 py-12">
+    <div class="bg-white rounded-3xl shadow-xl p-8 fade-in">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-btn flex items-center justify-center text-white text-2xl shadow-lg mb-3"><i class="fa-solid fa-right-to-bracket"></i></div>
+        <h1 class="text-2xl font-extrabold text-darkblue">Student Login</h1>
+        <p class="text-sm text-gray-500 sinhala">ඔබගේ දුරකථන අංකය සහ මුරපදය ඇතුළත් කරන්න.</p>
+      </div>
+      <div class="flex gap-2 mb-5 bg-lightgrey rounded-xl p-1">
+        <button id="tabStudent" onclick="switchLogin('student')" class="flex-1 py-2 rounded-lg text-sm font-semibold grad-btn text-white">Student</button>
+        <button id="tabAdmin" onclick="switchLogin('admin')" class="flex-1 py-2 rounded-lg text-sm font-semibold text-gray-500">Admin</button>
+      </div>
+      <form onsubmit="handleLogin(event)" class="flex flex-col gap-4">
+        <input id="lMobile" required maxlength="10" class="border rounded-xl px-4 py-3 text-sm" placeholder="Mobile Number">
+        <input id="lPass" type="password" required class="border rounded-xl px-4 py-3 text-sm" placeholder="Password">
+        <button class="grad-btn text-white font-bold py-3 rounded-xl shadow-lg transition">Login</button>
+      </form>
+      <div class="flex justify-between text-sm mt-4">
+        <a class="text-primary font-semibold cursor-pointer hover:underline" onclick="go('forgot')">Forgot Password?</a>
+        <a class="text-primary font-semibold cursor-pointer hover:underline" onclick="go('register')">Register</a>
+      </div>
+    </div>
+  </section>`;
+},
+
+forgot(){
+  return `<section class="max-w-md mx-auto px-4 py-12">
+    <div class="bg-white rounded-3xl shadow-xl p-8 fade-in">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl grad-btn flex items-center justify-center text-white text-2xl shadow-lg mb-3"><i class="fa-solid fa-key"></i></div>
+        <h1 class="text-2xl font-extrabold text-darkblue">Reset Password</h1>
+        <p class="text-sm text-gray-500">Enter your registered mobile number. A reset code will be shown (demo).</p>
+      </div>
+      <form onsubmit="handleForgot(event)" class="flex flex-col gap-4">
+        <input id="fMobile" required maxlength="10" class="border rounded-xl px-4 py-3 text-sm" placeholder="Registered Mobile Number">
+        <button class="grad-btn text-white font-bold py-3 rounded-xl shadow-lg transition">Send Reset Code</button>
+      </form>
+      <div id="forgotResult" class="mt-4"></div>
+      <p class="text-sm text-center mt-4"><a class="text-primary font-semibold cursor-pointer hover:underline" onclick="go('login')">Back to Login</a></p>
+    </div>
+  </section>`;
+},
+
+contact(){
+  return `<section class="max-w-5xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold text-darkblue mb-8">Contact Us</h1>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-3xl shadow-md p-8">
+        <h2 class="font-bold text-navy mb-4">Send a Message</h2>
+        <form onsubmit="event.preventDefault();toast('Message sent! We will reply soon.','success');this.reset();" class="flex flex-col gap-4">
+          <input required class="border rounded-xl px-4 py-3 text-sm" placeholder="Your Name">
+          <input required class="border rounded-xl px-4 py-3 text-sm" placeholder="Mobile Number">
+          <textarea required rows="4" class="border rounded-xl px-4 py-3 text-sm" placeholder="Message"></textarea>
+          <button class="grad-btn text-white font-bold py-3 rounded-xl shadow-lg transition">Send Message</button>
+        </form>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div class="grad-hero text-white rounded-3xl p-8 shadow-lg">
+          <h2 class="font-bold text-xl mb-4">Get in Touch</h2>
+          <div class="flex flex-col gap-3 text-sm text-blue-200">
+            <span><i class="fa-solid fa-phone mr-3 text-skyblue"></i>077 123 4567</span>
+            <span><i class="fa-brands fa-whatsapp mr-3 text-skyblue"></i>WhatsApp: 077 123 4567</span>
+            <span><i class="fa-solid fa-envelope mr-3 text-skyblue"></i>info@bshashan.lk</span>
+            <span><i class="fa-solid fa-location-dot mr-3 text-skyblue"></i>Colombo, Sri Lanka</span>
+            <span><i class="fa-brands fa-youtube mr-3 text-skyblue"></i>YouTube: BS Hashan Ranasinghe</span>
+          </div>
+        </div>
+        <div class="bg-lightblue rounded-3xl p-6 text-sm text-navy sinhala">
+          පන්ති සම්බන්ධ ඕනෑම ප්‍රශ්නයක් සඳහා WhatsApp මගින් අප හා සම්බන්ධ වන්න. ඉක්මන් පිළිතුරක් ලබා දෙනු ඇත.
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+};
+function emptyState(msg){
+  return `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-gray-400 shadow-sm">
+    <i class="fa-regular fa-folder-open text-4xl mb-3"></i><p>${msg}</p></div>`;
+}
+function switchLogin(tab){
+  const s=document.getElementById('tabStudent'), a=document.getElementById('tabAdmin');
+  if(tab==='student'){s.className='flex-1 py-2 rounded-lg text-sm font-semibold grad-btn text-white';a.className='flex-1 py-2 rounded-lg text-sm font-semibold text-gray-500';}
+  else{a.className='flex-1 py-2 rounded-lg text-sm font-semibold grad-btn text-white';s.className='flex-1 py-2 rounded-lg text-sm font-semibold text-gray-500';}
+  document.getElementById('tabAdmin').dataset.active = tab==='admin'?'1':'';
+}
+function handleRegister(ev){
+  ev.preventDefault();
+  const name=document.getElementById('rName').value.trim(), mobile=document.getElementById('rMobile').value.trim(),
+        wa=document.getElementById('rWa').value.trim(), p1=document.getElementById('rPass').value, p2=document.getElementById('rPass2').value;
+  try{
+    if(p1!==p2) throw 'Passwords do not match.';
+    register(name,mobile,wa,p1);
+    toast('Welcome, '+name+'!','success'); go('dashboard');
+  }catch(e){ toast(e,'error'); }
+}
+function handleLogin(ev){
+  ev.preventDefault();
+  const m=document.getElementById('lMobile').value.trim(), p=document.getElementById('lPass').value;
+  try{
+    if(document.getElementById('tabAdmin').dataset.active==='1'){ loginAdmin(m,p); toast('Welcome back, Admin!','success'); go('admin'); }
+    else{ loginStudent(m,p); toast('Welcome back!','success'); go('dashboard'); }
+  }catch(e){ toast(e,'error'); }
+}
+function handleForgot(ev){
+  ev.preventDefault();
+  const m=document.getElementById('fMobile').value.trim();
+  const st=DB.students.find(s=>s.mobile===m);
+  const box=document.getElementById('forgotResult');
+  if(!st){ box.innerHTML=`<div class="bg-red-50 text-red-600 text-sm rounded-xl p-3">No account found for this number.</div>`; return; }
+  const code=String(Math.floor(100000+Math.random()*900000));
+  box.innerHTML=`<div class="bg-green-50 text-green-700 text-sm rounded-xl p-3">
+    Reset code (demo): <b>${code}</b>
+    <form onsubmit="resetPass(event,'${st.id}','${code}')" class="flex flex-col gap-2 mt-3">
+      <input id="rstCode" required class="border rounded-xl px-3 py-2 text-sm" placeholder="Enter reset code">
+      <input id="rstPass" type="password" required class="border rounded-xl px-3 py-2 text-sm" placeholder="New Password (min 6)">
+      <button class="grad-btn text-white font-bold py-2 rounded-xl text-sm">Reset Password</button>
+    </form></div>`;
+}
+function resetPass(ev,id,code){
+  ev.preventDefault();
+  if(document.getElementById('rstCode').value!==code){ toast('Invalid reset code.','error'); return; }
+  const np=document.getElementById('rstPass').value;
+  if(!validPass(np)){ toast('Password too short.','error'); return; }
+  DB.students.find(s=>s.id===id).pass=np; saveDB();
+  toast('Password reset successful! Please login.','success'); go('login');
+}
+
+/* ================= ITEM DETAIL ================= */
+function viewItem(type,id){
+  const s=getSession();
+  const map={pack:DB.packs.find(p=>p.id===id),monthly:DB.monthlyRecs.find(p=>p.id===id),lesson:DB.lessons.find(p=>p.id===id)};
+  const item=map[type];
+  const owned=s&&s.role==='student'&&hasAccess(s.id,type,id);
+  const pending=s&&s.role==='student'&&DB.payments.some(p=>p.studentId===s.id&&p.itemType===type&&p.itemId===id&&p.status==='Pending');
+  let content='';
+  if(type==='pack') content=`<div class="flex flex-col gap-2 mt-4">${item.materials.map(m=>`<div class="flex items-center gap-3 bg-lightgrey rounded-xl px-4 py-3 text-sm"><i class="fa-solid fa-file-pdf text-red-500 text-lg"></i>${esc(m)} ${owned?`<a class="ml-auto text-primary text-xs font-bold cursor-pointer" onclick="toast('Downloading ${esc(m)}... (demo)','info')"><i class="fa-solid fa-download mr-1"></i>Download</a>`:''}</div>`).join('')}</div>`;
+  if(type==='monthly') content=`<div class="flex flex-col gap-2 mt-4">${item.videos.map((v,i)=>`
+    <div class="flex items-center gap-3 bg-lightgrey rounded-xl px-4 py-3 text-sm">
+      <div class="w-8 h-8 rounded-lg grad-btn text-white flex items-center justify-center text-xs font-bold">${i+1}</div>
+      <div><div class="font-semibold text-darkblue">${esc(v.t)}</div><div class="text-xs text-gray-400"><i class="fa-regular fa-clock mr-1"></i>${v.d}</div></div>
+      ${owned?`<button class="ml-auto text-primary font-bold text-xs" onclick="watchVideo('${v.yt}','${esc(v.t)}')"><i class="fa-solid fa-play mr-1"></i>Watch</button>`:'<i class="fa-solid fa-lock ml-auto text-gray-300"></i>'}
+    </div>`).join('')}</div>
+    <p class="text-[11px] text-gray-400 mt-3 sinhala">${owned?'':'ගෙවීම තහවුරු වූ පසු වීඩියෝ සියල්ලම නරඔන්න පුළුවන්.'}</p>`;
+  if(type==='lesson') content=owned
+    ? `<div class="mt-4 rounded-2xl overflow-hidden shadow-lg"><div class="relative w-full" style="padding-top:56.25%"><iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/${item.yt}" frameborder="0" allowfullscreen></iframe></div></div>`
+    : `<div class="mt-4 bg-lightgrey rounded-2xl p-8 text-center text-gray-400"><i class="fa-solid fa-lock text-4xl mb-2"></i><p class="text-sm sinhala">මෙම වීඩියෝව නරඔන්න මිලදී ගත යුතුයි.</p></div>`;
+  openModal(`
+    <div class="p-6">
+      <div class="flex justify-between items-start mb-4">
+        <span class="badge bg-lightblue text-primary">${item.month||item.unit||itemTypeLabel(type)}</span>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-darkblue"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <h2 class="text-2xl font-extrabold text-darkblue">${esc(item.name)}</h2>
+      <p class="text-gray-500 text-sm mt-1">${esc(item.desc||'')}</p>
+      <div class="text-3xl font-extrabold text-primary mt-3">${fmtLKR(item.price)}</div>
+      <div class="mt-2">${statusBadge(type,id)}</div>
+      ${content}
+      ${!owned?`<button onclick="${pending?`toast('Payment pending approval.','info')`:`buyItem('${type}','${id}')`}" class="w-full mt-5 ${pending?'bg-yellow-500':'grad-btn'} text-white font-bold py-3 rounded-xl shadow-lg transition">${pending?'Payment Pending Approval':'Buy Now'}</button>`:''}
+    </div>`);
+}
+function watchVideo(yt,title){
+  openModal(`<div class="p-4">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="font-bold text-darkblue text-sm">${esc(title)}</h3>
+      <button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div class="relative w-full rounded-2xl overflow-hidden" style="padding-top:56.25%">
+      <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" frameborder="0" allowfullscreen></iframe>
+    </div></div>`);
+}
+
+/* ================= STUDENT DASHBOARD ================= */
+function studentDashboard(){
+  const s=getSession();
+  const me=DB.students.find(x=>x.id===s.id);
+  const myPay=DB.payments.filter(p=>p.studentId===s.id);
+  const myNotifs=DB.notifications.filter(n=>n.studentId===s.id);
+  const owned=(type)=>myPay.filter(p=>p.itemType===type&&p.status==='Approved');
+  const dashCard=(title,icon,items,type)=>`
+    <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
+      <h3 class="font-bold text-navy mb-4"><i class="fa-solid ${icon} mr-2 text-primary"></i>${title} <span class="badge bg-lightblue text-primary ml-1">${items.length}</span></h3>
+      ${items.length?items.slice(0,4).map(p=>`
+        <div class="flex items-center justify-between py-2 border-b border-lightgrey last:border-0 text-sm">
+          <span class="truncate mr-2">${esc(p.itemName)}</span>
+          <button onclick="viewItem('${type}','${p.itemId}')" class="text-primary font-bold text-xs whitespace-nowrap">Open <i class="fa-solid fa-chevron-right"></i></button>
+        </div>`).join(''):'<p class="text-sm text-gray-400">No items yet.</p>'}
+    </div>`;
+  return `
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="grad-hero rounded-3xl p-8 text-white shadow-xl mb-8 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-extrabold">Welcome back, ${esc(me.name)}!</h1>
+        <p class="text-blue-200 text-sm mt-1 sinhala">ඔබගේ ඉගෙනීමේ ගමන දිගටම ගෙන යන්න.</p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="editProfile()" class="bg-white/15 border border-white/30 px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/25 transition"><i class="fa-solid fa-user-pen mr-1"></i>Profile</button>
+        <button onclick="logout()" class="bg-white text-primary px-5 py-2.5 rounded-xl text-sm font-bold hover:scale-105 transition">Logout</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-2xl shadow-md p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl grad-btn flex items-center justify-center text-white text-xl"><i class="fa-solid fa-box-open"></i></div>
+        <div><div class="text-2xl font-extrabold text-darkblue">${owned('pack').length}</div><div class="text-xs text-gray-500">Lesson Packs Owned</div></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl grad-btn flex items-center justify-center text-white text-xl"><i class="fa-solid fa-circle-play"></i></div>
+        <div><div class="text-2xl font-extrabold text-darkblue">${owned('monthly').length+owned('lesson').length}</div><div class="text-xs text-gray-500">Recordings Access</div></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl grad-btn flex items-center justify-center text-white text-xl"><i class="fa-solid fa-money-bill-wave"></i></div>
+        <div><div class="text-2xl font-extrabold text-darkblue">${myPay.filter(p=>p.status==='Pending').length}</div><div class="text-xs text-gray-500">Pending Payments</div></div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      ${dashCard('My Lesson Packs','fa-book-open',owned('pack'),'pack')}
+      ${dashCard('My Monthly Recordings','fa-video',owned('monthly'),'monthly')}
+      ${dashCard('My Lesson Recordings','fa-circle-play',owned('lesson'),'lesson')}
+      <div class="bg-white rounded-2xl shadow-md p-6 card-hover">
+        <h3 class="font-bold text-navy mb-4"><i class="fa-solid fa-bell mr-2 text-primary"></i>Notifications <span class="badge bg-lightblue text-primary ml-1">${myNotifs.filter(n=>!n.read).length}</span></h3>
+        ${myNotifs.length?myNotifs.slice(0,5).map(n=>`<div class="text-sm py-2 border-b border-lightgrey last:border-0"><span class="text-xs text-gray-400 block">${n.date}</span>${esc(n.msg)}</div>`).join(''):'<p class="text-sm text-gray-400">No notifications.</p>'}
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 mt-6">
+      <h3 class="font-bold text-navy mb-4"><i class="fa-solid fa-receipt mr-2 text-primary"></i>Payment History</h3>
+      ${myPay.length?`<div class="overflow-x-auto"><table class="w-full text-sm">
+        <thead><tr class="text-left text-xs text-gray-400 uppercase"><th class="py-2">Item</th><th>Type</th><th>Amount</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>${myPay.map(p=>`<tr class="border-t border-lightgrey">
+          <td class="py-3">${esc(p.itemName)}</td><td>${itemTypeLabel(p.itemType)}</td><td class="font-semibold">${fmtLKR(p.amount)}</td><td>${esc(p.ref)}</td><td>${p.date}</td>
+          <td>${statusBadge(p.itemType,p.itemId).replace(/(Active|Pending Approval|Rejected|Not Purchased)/,p.status)}</td></tr>`).join('')}</tbody></table></div>`
+        :'<p class="text-sm text-gray-400">No payments yet. Browse packages to get started.</p>'}
+    </div>
+  </section>`;
+}
+function editProfile(){
+  const s=getSession(); const me=DB.students.find(x=>x.id===s.id);
+  openModal(`<div class="p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold text-darkblue">Edit Profile</h3>
+      <button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <form onsubmit="saveProfile(event,'${me.id}')" class="flex flex-col gap-3">
+      <div><label class="text-xs font-semibold text-gray-500">Full Name</label><input id="epName" value="${esc(me.name)}" class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+      <div><label class="text-xs font-semibold text-gray-500">Mobile (locked — admin approval required)</label><input value="${esc(me.mobile)}" disabled class="w-full border rounded-xl px-3 py-2 text-sm bg-lightgrey text-gray-400"></div>
+      <div><label class="text-xs font-semibold text-gray-500">WhatsApp</label><input id="epWa" value="${esc(me.whatsapp)}" class="w-full border rounded-xl px-3 py-2 text-sm"></div>
+      <button class="grad-btn text-white font-bold py-3 rounded-xl shadow">Save Changes</button>
+    </form></div>`);
+}
+function saveProfile(ev,id){
+  ev.preventDefault();
+  const me=DB.students.find(x=>x.id===id);
+  me.name=document.getElementById('epName').value.trim();
+  me.whatsapp=document.getElementById('epWa').value.trim();
+  saveDB(); closeModal(); toast('Profile updated.','success'); render();
+}
+
+/* ================= ADMIN DASHBOARD ================= */
+let adminTab='students';
+function adminDashboard(){
+  const tabs=[['students','fa-users','Students'],['packs','fa-book-open','Lesson Packs'],['monthly','fa-video','Monthly Recs'],['lessons','fa-circle-play','Lessons'],['payments','fa-money-bill-wave','Payments'],['reports','fa-chart-pie','Reports']];
+  return `
+  <section class="max-w-7xl mx-auto px-4 py-10">
+    <div class="grad-hero rounded-3xl p-8 text-white shadow-xl mb-8 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-extrabold"><i class="fa-solid fa-shield-halved mr-2 text-skyblue"></i>Admin Dashboard</h1>
+        <p class="text-blue-200 text-sm mt-1">Manage students, packages, recordings & payments.</p>
+      </div>
+      <button onclick="logout()" class="bg-white text-primary px-5 py-2.5 rounded-xl text-sm font-bold hover:scale-105 transition">Logout</button>
+    </div>
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+      ${tabs.map(t=>`<button onclick="adminTab='${t[0]}';render()" class="px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition ${adminTab===t[0]?'grad-btn text-white shadow-lg':'bg-white text-gray-500 hover:text-primary shadow-sm'}"><i class="fa-solid ${t[1]} mr-1"></i>${t[2]}</button>`).join('')}
+    </div>
+    <div id="adminContent">${adminContent()}</div>
+  </section>`;
+}
+function adminContent(){
+  if(adminTab==='students') return adminStudents();
+  if(adminTab==='packs') return adminPacks();
+  if(adminTab==='monthly') return adminMonthly();
+  if(adminTab==='lessons') return adminLessons();
+  if(adminTab==='payments') return adminPayments();
+  return adminReports();
+}
+function searchBox(id,placeholder,onenter){ return `<div class="relative mb-4"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i><input id="${id}" onkeyup="${onenter}" class="w-full md:w-96 border rounded-xl pl-9 pr-4 py-2.5 text-sm bg-white" placeholder="${placeholder}"></div>`; }
+
+function adminStudents(){
+  return `<div class="bg-white rounded-2xl shadow-md p-6">
+    <h3 class="font-bold text-navy mb-4">Student Management <span class="badge bg-lightblue text-primary">${DB.students.length}</span></h3>
+    ${searchBox('stuSearch','Search students by name / mobile',"render()")}
+    <div class="overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left text-xs text-gray-400 uppercase"><th class="py-2">Name</th><th>Mobile</th><th>WhatsApp</th><th>Joined</th><th>Payments</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${DB.students.filter(st=>{const q=(document.getElementById('stuSearch')?.value||'').toLowerCase();return st.name.toLowerCase().includes(q)||st.mobile.includes(q);}).map(st=>{
+        const cnt=DB.payments.filter(p=>p.studentId===st.id).length;
+        return `<tr class="border-t border-lightgrey">
+        <td class="py-3 font-semibold">${esc(st.name)}</td><td>${st.mobile}</td><td>${st.whatsapp}</td><td>${st.createdAt}</td><td>${cnt}</td>
+        <td><span class="badge ${st.status==='active'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}">${st.status}</span></td>
+        <td class="whitespace-nowrap">
+          <button onclick="toggleStudent('${st.id}')" class="text-xs font-bold ${st.status==='active'?'text-red-500':'text-green-600'} mr-2"><i class="fa-solid ${st.status==='active'?'fa-user-slash':'fa-user-check'}"></i></button>
+          <button onclick="editStudent('${st.id}')" class="text-xs font-bold text-primary mr-2"><i class="fa-solid fa-pen"></i></button>
+          <button onclick="assignPackage('${st.id}')" class="text-xs font-bold text-navy"><i class="fa-solid fa-gift"></i></button>
+        </td></tr>`;}).join('')}</tbody></table></div></div>`;
+}
+function toggleStudent(id){ const st=DB.students.find(s=>s.id===id); st.status=st.status==='active'?'inactive':'active'; saveDB(); toast('Student '+(st.status==='active'?'activated':'deactivated'),'info'); render(); }
+function editStudent(id){
+  const st=DB.students.find(s=>s.id===id);
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">Edit Student</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+  <form onsubmit="saveStudent(event,'${id}')" class="flex flex-col gap-3">
+    <input id="esName" value="${esc(st.name)}" class="border rounded-xl px-3 py-2 text-sm">
+    <input id="esMobile" value="${esc(st.mobile)}" class="border rounded-xl px-3 py-2 text-sm">
+    <input id="esWa" value="${esc(st.whatsapp)}" class="border rounded-xl px-3 py-2 text-sm">
+    <button class="grad-btn text-white font-bold py-3 rounded-xl shadow">Save</button></form></div>`);
+}
+function saveStudent(ev,id){ ev.preventDefault(); const st=DB.students.find(s=>s.id===id);
+  st.name=document.getElementById('esName').value; st.mobile=document.getElementById('esMobile').value; st.whatsapp=document.getElementById('esWa').value;
+  saveDB(); closeModal(); toast('Student updated.','success'); render(); }
+function assignPackage(id){
+  const all=[...DB.packs.map(p=>({t:'pack',o:p})),...DB.monthlyRecs.map(p=>({t:'monthly',o:p})),...DB.lessons.map(p=>({t:'lesson',o:p}))];
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">Assign Package (Free)</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+  <div class="flex flex-col gap-2 max-h-80 overflow-y-auto">${all.map(a=>`<div class="flex items-center justify-between bg-lightgrey rounded-xl px-4 py-3 text-sm">
+    <span>${esc(a.o.name)} <span class="text-xs text-gray-400">(${itemTypeLabel(a.t)})</span></span>
+    <button onclick="doAssign('${id}','${a.t}','${a.o.id}','${esc(a.o.name)}')" class="grad-btn text-white text-xs font-bold px-3 py-1.5 rounded-lg">Grant</button></div>`).join('')}</div></div>`);
+}
+function doAssign(sid,t,iid,name){
+  DB.payments.unshift({id:'pay'+Date.now(),studentId:sid,itemType:t,itemId:iid,itemName:name,amount:0,method:'manual',ref:'ADMIN-GRANT',receipt:'',status:'Approved',date:new Date().toISOString().slice(0,10)});
+  saveDB(); closeModal(); toast('Package granted.','success'); render();
+}
+
+function crudShell(title,addLabel,rows,headers){
+  return `<div class="bg-white rounded-2xl shadow-md p-6">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <h3 class="font-bold text-navy">${title}</h3>
+      <button onclick="${addLabel.fn}" class="grad-btn text-white text-sm font-bold px-4 py-2 rounded-xl shadow"><i class="fa-solid fa-plus mr-1"></i>${addLabel.label}</button>
+    </div>
+    <div class="overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left text-xs text-gray-400 uppercase">${headers.map(h=>`<th class="py-2">${h}</th>`).join('')}<th>Actions</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`;
+}
+function pubBadge(p){ return `<span class="badge ${p?'bg-green-100 text-green-700':'bg-gray-100 text-gray-500'}">${p?'Published':'Unpublished'}</span>`; }
+function adminPacks(){
+  const rows=DB.packs.map(p=>`<tr class="border-t border-lightgrey">
+    <td class="py-3 font-semibold">${esc(p.name)}</td><td>${p.month}</td><td class="font-semibold text-primary">${fmtLKR(p.price)}</td><td>${p.materials.length} files</td><td>${pubBadge(p.published)}</td>
+    <td class="whitespace-nowrap">
+      <button onclick="editPack('${p.id}')" class="text-primary text-xs font-bold mr-2"><i class="fa-solid fa-pen"></i></button>
+      <button onclick="togglePub('packs','${p.id}')" class="text-navy text-xs font-bold mr-2"><i class="fa-solid ${p.published?'fa-eye-slash':'fa-eye'}"></i></button>
+      <button onclick="delItem('packs','${p.id}')" class="text-red-500 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  return crudShell('Monthly Lesson Packs',{label:'New Pack',fn:"editPack()"},rows,['Name','Month','Price','Materials','Status']);
+}
+function adminMonthly(){
+  const rows=DB.monthlyRecs.map(p=>`<tr class="border-t border-lightgrey">
+    <td class="py-3 font-semibold">${esc(p.name)}</td><td>${p.month}</td><td class="font-semibold text-primary">${fmtLKR(p.price)}</td><td>${p.videos.length} videos</td><td>${pubBadge(p.published)}</td>
+    <td class="whitespace-nowrap">
+      <button onclick="editMonthly('${p.id}')" class="text-primary text-xs font-bold mr-2"><i class="fa-solid fa-pen"></i></button>
+      <button onclick="togglePub('monthlyRecs','${p.id}')" class="text-navy text-xs font-bold mr-2"><i class="fa-solid ${p.published?'fa-eye-slash':'fa-eye'}"></i></button>
+      <button onclick="delItem('monthlyRecs','${p.id}')" class="text-red-500 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  return crudShell('Monthly Recording Packages',{label:'New Package',fn:"editMonthly()"},rows,['Name','Month','Price','Videos','Status']);
+}
+function adminLessons(){
+  const rows=DB.lessons.map(l=>`<tr class="border-t border-lightgrey">
+    <td class="py-3 font-semibold">${esc(l.name)}</td><td class="text-xs">${esc(l.unit)}</td><td>${l.dur}</td><td class="font-semibold text-primary">${fmtLKR(l.price)}</td><td>${pubBadge(l.published)}</td>
+    <td class="whitespace-nowrap">
+      <button onclick="editLesson('${l.id}')" class="text-primary text-xs font-bold mr-2"><i class="fa-solid fa-pen"></i></button>
+      <button onclick="togglePub('lessons','${l.id}')" class="text-navy text-xs font-bold mr-2"><i class="fa-solid ${l.published?'fa-eye-slash':'fa-eye'}"></i></button>
+      <button onclick="delItem('lessons','${l.id}')" class="text-red-500 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+    </td></tr>`).join('');
+  return crudShell('Lesson-wise Recordings',{label:'New Lesson',fn:"editLesson()"},rows,['Lesson','Unit','Duration','Price','Status']);
+}
+function togglePub(coll,id){ const it=DB[coll].find(x=>x.id===id); it.published=!it.published; saveDB(); render(); }
+function delItem(coll,id){
+  openModal(`<div class="p-6 text-center">
+    <div class="w-16 h-16 mx-auto rounded-full bg-red-100 text-red-500 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 class="text-lg font-bold text-darkblue mb-2">Delete this item?</h3>
+    <p class="text-sm text-gray-500 mb-5">This action cannot be undone.</p>
+    <div class="flex gap-3 justify-center">
+      <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl border font-semibold text-sm">Cancel</button>
+      <button onclick="DB['${coll}']=DB['${coll}'].filter(x=>x.id!=='${id}');saveDB();closeModal();toast('Deleted.','info');render()" class="px-5 py-2.5 rounded-xl bg-red-500 text-white font-bold text-sm">Delete</button>
+    </div></div>`);
+}
+function field(id,label,val,type='text'){ return `<div><label class="text-xs font-semibold text-gray-500">${label}</label><input id="${id}" type="${type}" value="${esc(val||'')}" class="w-full border rounded-xl px-3 py-2 text-sm"></div>`; }
+function editPack(id){
+  const p=id?DB.packs.find(x=>x.id===id):{name:'',month:'',price:'',desc:'',materials:[]};
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">${id?'Edit':'New'} Lesson Pack</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+  <form onsubmit="savePack(event,'${id||''}')" class="flex flex-col gap-3">
+    ${field('pkName','Package Name',p.name)}${field('pkMonth','Month (e.g. January 2027)',p.month)}${field('pkPrice','Price (LKR)',p.price,'number')}${field('pkDesc','Description',p.desc)}
+    <div><label class="text-xs font-semibold text-gray-500">Materials (one per line)</label>
+    <textarea id="pkMats" rows="3" class="w-full border rounded-xl px-3 py-2 text-sm">${(p.materials||[]).join('\n')}</textarea></div>
+    <button class="grad-btn text-white font-bold py-3 rounded-xl shadow">Save Pack</button></form></div>`);
+}
+function savePack(ev,id){ ev.preventDefault();
+  const data={name:pkName.value,month:pkMonth.value,price:+pkPrice.value,desc:pkDesc.value,materials:pkMats.value.split('\n').map(s=>s.trim()).filter(Boolean)};
+  if(id){Object.assign(DB.packs.find(x=>x.id===id),data);} else DB.packs.push({id:'p'+Date.now(),published:true,...data});
+  saveDB();closeModal();toast('Pack saved.','success');render(); }
+function editMonthly(id){
+  const p=id?DB.monthlyRecs.find(x=>x.id===id):{name:'',month:'',price:'',desc:'',videos:[]};
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">${id?'Edit':'New'} Monthly Recording Package</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+  <form onsubmit="saveMonthly(event,'${id||''}')" class="flex flex-col gap-3">
+    ${field('mrName','Package Name',p.name)}${field('mrMonth','Month',p.month)}${field('mrPrice','Price (LKR)',p.price,'number')}${field('mrDesc','Description',p.desc)}
+    <div><label class="text-xs font-semibold text-gray-500">Videos — one per line: Title | Duration | YouTubeID</label>
+    <textarea id="mrVids" rows="3" class="w-full border rounded-xl px-3 py-2 text-sm">${(p.videos||[]).map(v=>v.t+' | '+v.d+' | '+v.yt).join('\n')}</textarea></div>
+    <button class="grad-btn text-white font-bold py-3 rounded-xl shadow">Save Package</button></form></div>`);
+}
+function saveMonthly(ev,id){ ev.preventDefault();
+  const videos=mrVids.value.split('\n').filter(Boolean).map(l=>{const [t,d,yt]=l.split('|').map(s=>s.trim());return {t,d:d||'—',yt:yt||''};});
+  const data={name:mrName.value,month:mrMonth.value,price:+mrPrice.value,desc:mrDesc.value,videos};
+  if(id){Object.assign(DB.monthlyRecs.find(x=>x.id===id),data);} else DB.monthlyRecs.push({id:'m'+Date.now(),published:true,...data});
+  saveDB();closeModal();toast('Package saved.','success');render(); }
+function editLesson(id){
+  const l=id?DB.lessons.find(x=>x.id===id):{name:'',unit:'',price:'',dur:'',desc:'',yt:''};
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">${id?'Edit':'New'} Lesson</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+  <form onsubmit="saveLesson(event,'${id||''}')" class="flex flex-col gap-3">
+    ${field('lsName','Lesson Name',l.name)}${field('lsUnit','Unit Name',l.unit)}${field('lsDur','Duration',l.dur)}${field('lsPrice','Price (LKR)',l.price,'number')}${field('lsDesc','Description',l.desc)}${field('lsYt','YouTube Video ID',l.yt)}
+    <button class="grad-btn text-white font-bold py-3 rounded-xl shadow">Save Lesson</button></form></div>`);
+}
+function saveLesson(ev,id){ ev.preventDefault();
+  const data={name:lsName.value,unit:lsUnit.value,dur:lsDur.value,price:+lsPrice.value,desc:lsDesc.value,yt:lsYt.value};
+  if(id){Object.assign(DB.lessons.find(x=>x.id===id),data);} else DB.lessons.push({id:'l'+Date.now(),published:true,...data});
+  saveDB();closeModal();toast('Lesson saved.','success');render(); }
+
+function adminPayments(){
+  const pending=DB.payments.filter(p=>p.status==='Pending');
+  const done=DB.payments.filter(p=>p.status!=='Pending');
+  const row=p=>`<tr class="border-t border-lightgrey">
+    <td class="py-3 font-semibold">${esc(p.studentName)}</td><td>${esc(p.itemName)}<div class="text-xs text-gray-400">${itemTypeLabel(p.itemType)}</div></td>
+    <td class="font-semibold">${fmtLKR(p.amount)}</td><td>${esc(p.ref)}</td><td>${p.date}</td>
+    <td><span class="badge ${p.status==='Approved'?'bg-green-100 text-green-700':p.status==='Rejected'?'bg-red-100 text-red-700':'bg-yellow-100 text-yellow-700'}">${p.status}</span></td>
+    <td class="whitespace-nowrap">
+      ${p.receipt?`<button onclick="viewReceipt('${p.id}')" class="text-navy text-xs font-bold mr-2"><i class="fa-solid fa-receipt"></i></button>`:''}
+      ${p.status==='Pending'?`<button onclick="approvePay('${p.id}',true)" class="text-green-600 text-xs font-bold mr-2"><i class="fa-solid fa-check"></i></button>
+      <button onclick="approvePay('${p.id}',false)" class="text-red-500 text-xs font-bold"><i class="fa-solid fa-xmark"></i></button>`:''}
+    </td></tr>`;
+  return `<div class="bg-white rounded-2xl shadow-md p-6">
+    <h3 class="font-bold text-navy mb-4">Pending Verification <span class="badge bg-yellow-100 text-yellow-700">${pending.length}</span></h3>
+    ${pending.length||done.length?`<div class="overflow-x-auto"><table class="w-full text-sm">
+      <thead><tr class="text-left text-xs text-gray-400 uppercase"><th class="py-2">Student</th><th>Item</th><th>Amount</th><th>Reference</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>${pending.map(row).join('')}${done.map(row).join('')}</tbody></table></div>`:'<p class="text-sm text-gray-400">No payment submissions yet.</p>'}
+  </div>`;
+}
+function viewReceipt(id){
+  const p=DB.payments.find(x=>x.id===id);
+  openModal(`<div class="p-6"><div class="flex justify-between items-center mb-4"><h3 class="text-xl font-bold text-darkblue">Payment Receipt</h3><button onclick="closeModal()" class="text-gray-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+    <div class="text-sm text-gray-500 mb-3">${esc(p.studentName)} — ${esc(p.itemName)} — ${fmtLKR(p.amount)} — Ref: ${esc(p.ref)}</div>
+    ${p.receipt.startsWith('data:application/pdf')?`<p class="text-sm text-gray-400">PDF receipt uploaded.</p>`:`<img src="${p.receipt}" class="w-full rounded-xl border">`}</div>`);
+}
+function approvePay(id,ok){
+  const p=DB.payments.find(x=>x.id===id);
+  p.status=ok?'Approved':'Rejected';
+  if(ok) notify(p.studentId,`Your payment for "${p.itemName}" was approved. You now have access!`);
+  else notify(p.studentId,`Your payment for "${p.itemName}" was rejected. Please contact admin.`);
+  saveDB(); toast('Payment '+(ok?'approved':'rejected')+'.','success'); render();
+}
+function adminReports(){
+  const rev=DB.payments.filter(p=>p.status==='Approved').reduce((a,p)=>a+p.amount,0);
+  const monthSales={}; DB.payments.filter(p=>p.status==='Approved').forEach(p=>{monthSales[p.date.slice(0,7)]=(monthSales[p.date.slice(0,7)]||0)+p.amount;});
+  const stat=(label,val,icon,color)=>`<div class="bg-white rounded-2xl shadow-md p-5 flex items-center gap-4">
+    <div class="w-12 h-12 rounded-2xl ${color} flex items-center justify-center text-white text-xl"><i class="fa-solid ${icon}"></i></div>
+    <div><div class="text-2xl font-extrabold text-darkblue">${val}</div><div class="text-xs text-gray-500">${label}</div></div></div>`;
+  return `<div class="grid md:grid-cols-4 gap-4">
+    ${stat('Total Students',DB.students.length,'fa-users','grad-btn')}
+    ${stat('Active Students',DB.students.filter(s=>s.status==='active').length,'fa-user-check','bg-green-500')}
+    ${stat('Total Revenue',fmtLKR(rev),'fa-sack-dollar','bg-navy')}
+    ${stat('Pending Payments',DB.payments.filter(p=>p.status==='Pending').length,'fa-hourglass-half','bg-yellow-500')}
+    ${stat('Lesson Pack Sales',DB.payments.filter(p=>p.status==='Approved'&&p.itemType==='pack').length,'fa-book-open','grad-btn')}
+    ${stat('Recording Sales',DB.payments.filter(p=>p.status==='Approved'&&p.itemType!=='pack').length,'fa-circle-play','bg-skyblue')}
+    ${stat('Approved Payments',DB.payments.filter(p=>p.status==='Approved').length,'fa-check-double','bg-green-500')}
+    ${stat('Rejected',DB.payments.filter(p=>p.status==='Rejected').length,'fa-xmark','bg-red-500')}
+  </div>
+  <div class="bg-white rounded-2xl shadow-md p-6 mt-6">
+    <h3 class="font-bold text-navy mb-4">Monthly Sales (LKR)</h3>
+    ${Object.keys(monthSales).length?Object.entries(monthSales).map(([m,v])=>`
+      <div class="mb-3"><div class="flex justify-between text-sm mb-1"><span class="font-semibold">${m}</span><span class="text-primary font-bold">${fmtLKR(v)}</span></div>
+      <div class="w-full h-3 bg-lightgrey rounded-full"><div class="h-3 grad-btn rounded-full" style="width:${Math.min(100,v/rev*100*2)}%"></div></div></div>`).join('')
+    :'<p class="text-sm text-gray-400">No sales yet.</p>'}
+  </div>`;
+}
+
+/* ================= ROUTER ================= */
+function go(view){
+  location.hash=view; render();
+}
+function render(){
+  const s=getSession();
+  const view=(location.hash||'#home').slice(1);
+  let html='';
+  if(view==='dashboard'){ if(!s||s.role!=='student'){toast('Please login first.','error');location.hash='login';html=VIEWS.login();} else html=studentDashboard(); }
+  else if(view==='admin'){ if(!s||s.role!=='admin'){toast('Admin login required.','error');location.hash='login';html=VIEWS.login();} else html=adminDashboard(); }
+  else html=(VIEWS[view]||VIEWS.home)();
+  document.getElementById('app').innerHTML=html;
+  window.scrollTo({top:0});
+  // nav auth area
+  const nav=document.getElementById('navAuth');
+  if(s&&s.role==='student') nav.innerHTML=`<button onclick="go('dashboard')" class="text-sm font-semibold text-primary hover:underline"><i class="fa-solid fa-gauge-high mr-1"></i>Dashboard</button><button onclick="logout()" class="text-sm font-semibold text-gray-500 hover:text-red-500">Logout</button>`;
+  else if(s&&s.role==='admin') nav.innerHTML=`<button onclick="go('admin')" class="text-sm font-semibold text-primary hover:underline"><i class="fa-solid fa-shield-halved mr-1"></i>Admin</button><button onclick="logout()" class="text-sm font-semibold text-gray-500 hover:text-red-500">Logout</button>`;
+  else nav.innerHTML=`<button onclick="go('login')" class="text-sm font-semibold text-navy hover:text-primary">Login</button><button onclick="go('register')" class="grad-btn text-white text-sm font-bold px-4 py-2 rounded-xl shadow">Register</button>`;
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
